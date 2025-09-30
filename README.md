@@ -17,11 +17,29 @@ Azure Entra ID - SAML SSO Integration in Python
     - Okta uses its **private key to digitally sign the assertion**.
     - Assertion includes your username/email, **<mark>attributes**</mark>, and **<mark>session info**</mark>.
 - **Step 5**: Browser delivers Response to SP
-    - Okta posts the signed XML response back to Salesforce (often via a hidden form POST).
-    - Salesforce reads it, verifies the signature with Okta’s X.509 certificate.
+    - Okta posts the **<mark>signed XML response**</mark> back to Salesforce (often via a hidden form POST).
+    - Salesforce reads it, verifies the signature with **<mark>Okta’s X.509 certificate**</mark>.
 - **Step 6**: SP grants access
     - If valid, Salesforce says: “Welcome Adrien SIEG!”
-    - I am now logged into Salesforce without creating a Salesforce password.
+    - The user is now logged into Salesforce without creating a Salesforce password.
+
+Now let's say - the user wants now to access Workday
+Both Salesforce and Workday are separately configured to trust our company’s **IdP as the authority** for **authentication**.
+
+- **Step 7**: The user goes to Workday:
+    - Workday also doesn’t have **a session** for the user.
+    - So Workday redirects the user to the **IdP**.
+    - User's browser again sends the **IdP cookie**.
+    - The IdP sees the user is still logged in → no password prompt.
+    - The IdP issues a **<mark>SAML assertion**</mark> for Workday.
+    - Workday accepts it and creates its own **<mark>Workday session cookie**</mark>.
+ 
+- **<mark>Artifact Resolution**</mark> → Instead of sending the full assertion via browser, IdP sends a “small artifact” (like a reference). SP then retrieves the full assertion directly from IdP over backchannel.
+- **<mark>Assertion Query/Request**<mark> → SP can directly ask IdP for extra attributes about the user.
+- **<mark>Name Identifier Management**<mark> → Changing user identifiers (e.g., switching from adrien to adrien.sieg@example.com).
+- **<mark>SAML Attribute Profiles**</mark> → Defines how attributes like email, group, department are structured in assertions.
+
+## The Sequence Diagram
 
 ```mermaid
 sequenceDiagram
