@@ -31,8 +31,8 @@ Both Salesforce and Workday are separately configured to trust our company’s *
     - So Workday redirects the user to the **IdP**.
     - User's browser again sends the **IdP cookie**.
     - The IdP sees the user is still logged in → no password prompt.
-    - The IdP issues a **<mark>SAML assertion**</mark> for Workday.
-    - Workday accepts it and creates its own **<mark>Workday session cookie**</mark>.
+    - The IdP issues a **<mark>SAML assertion</mark>** for Workday.
+    - Workday accepts it and creates its own **<mark>Workday session cookie</mark>**
  
 - **<mark>Artifact Resolution**</mark> → Instead of sending the full assertion via browser, IdP sends a “small artifact” (like a reference). SP then retrieves the full assertion directly from IdP over backchannel.
 - **<mark>Assertion Query/Request**<mark> → SP can directly ask IdP for extra attributes about the user.
@@ -100,19 +100,19 @@ sequenceDiagram
     SP->>User: Show logout confirmation
 ```
 
-
-<img width="1166" height="667" alt="image" src="https://github.com/user-attachments/assets/66c11457-85d2-4b0c-be86-595787c4975e" />
-
+## Other concepts
 
 **SAML SSO** is a mechanism that allows users to log into **multiple web applications** after initially **logging in to an identity provider**. Users only need to **log in once**, providing a faster and smoother user experience.
 
-SAML defines XML-based protocols, profiles, bindings, and assertions. SAML Core is the general SAML assertion semantics and syntax. It includes the protocol used for requesting and transmitting assertions between system entities. It defines bare assertions and elements of SAML requests and responses. SAML is the transmission content (“the what” rather than “the how”).
+- SAML defines XML-based protocols, profiles, bindings, and assertions. 
+- SAML Core is the general SAML assertion semantics and syntax. It includes the protocol used for requesting and transmitting assertions between system entities. It defines bare assertions and elements of SAML requests and responses. 
+- SAML is the transmission content (“the what” rather than “the how”).
 
-SSO profiles (Web Browser SSO, Enhanced Client or Proxy (ECP), Identity Provider Discovery, Single Logout, Name Identifier Management).
-Artifact resolution.
-Assertion query/request.
-Name identifier mapping.
-SAML attribute profiles.
+- SSO profiles (Web Browser SSO, Enhanced Client or Proxy (ECP), Identity Provider Discovery, Single Logout, Name Identifier Management).
+- Artifact resolution.
+- Assertion query/request.
+- Name identifier mapping.
+- SAML attribute profiles.
 
 The binding determines the mechanism of transmission. SAML Core defines “bare” SAML assertions along with SAML request and response elements.
 SAML Providers
@@ -121,6 +121,20 @@ SAML Assertions
 SAML Protocols
 SAML Bindings
 SAML Profiles
+
+
+SAML = XML-based, IdP ↔ SP trust, enterprise SSO.
+
+Assertions = signed identity documents.
+
+Bindings = how messages move.
+
+Profiles = what scenario we’re solving.
+
+X.509 cert = trust seal.
+
+SSO works because SP trusts IdP’s signature, not the user’s password.
+https://frontegg.com/guides/saml
 
 SAML SSO transfers a user’s identity from the identity provider to the service provider by exchanging digitally-signed XML documents. Here is an example of how this process works:
 
@@ -143,3 +157,6 @@ Simple Object Access Protocol (SOAP)—SAML uses SOAP 1.1.
 - AD FS
 - Azure AD Connect
 - Domain Joint
+
+<img width="1166" height="667" alt="image" src="https://github.com/user-attachments/assets/66c11457-85d2-4b0c-be86-595787c4975e" />
+
